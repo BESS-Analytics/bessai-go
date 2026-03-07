@@ -137,6 +137,27 @@ type ExecuteResponse struct {
 }
 
 // WorkflowGenerateParams creates a workflow from description.
+// WorkflowCreateParams contains parameters for creating a workflow with direct n8n JSON.
+type WorkflowCreateParams struct {
+	Name           string                 `json:"name"`
+	TriggerType    string                 `json:"trigger_type"`
+	WorkflowJSON   map[string]interface{} `json:"workflow_json"`
+	Description    string                 `json:"description,omitempty"`
+	TriggerConfig  map[string]interface{} `json:"trigger_config,omitempty"`
+	ExecutionMode  string                 `json:"execution_mode,omitempty"`
+	TimeoutSeconds *int                   `json:"timeout_seconds,omitempty"`
+}
+
+// WorkflowCreateResponse is the result of creating a workflow.
+type WorkflowCreateResponse struct {
+	WorkflowID  string `json:"workflow_id"`
+	Name        string `json:"name"`
+	TriggerType string `json:"trigger_type,omitempty"`
+	Status      string `json:"status,omitempty"`
+	Message     string `json:"message,omitempty"`
+}
+
+// WorkflowGenerateParams contains parameters for AI-generating a workflow.
 type WorkflowGenerateParams struct {
 	Name          string                 `json:"name"`
 	Description   string                 `json:"description"`

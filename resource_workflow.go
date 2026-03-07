@@ -11,8 +11,21 @@ type WorkflowResource struct {
 	client *HTTPClient
 }
 
-// Create generates a new workflow from a description.
-func (r *WorkflowResource) Create(ctx context.Context, params WorkflowGenerateParams) (*GenerateResponse, error) {
+// Create saves a workflow with the provided n8n JSON directly.
+func (r *WorkflowResource) Create(ctx context.Context, params WorkflowCreateParams) (*WorkflowCreateResponse, error) {
+	raw, err := r.client.Post(ctx, "/v1/workflows", params)
+	if err != nil {
+		return nil, err
+	}
+	var out WorkflowCreateResponse
+	if err := json.Unmarshal(raw, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// Generate AI-generates a workflow from a natural-language description.
+func (r *WorkflowResource) Generate(ctx context.Context, params WorkflowGenerateParams) (*GenerateResponse, error) {
 	raw, err := r.client.Post(ctx, "/v1/workflows/generate", params)
 	if err != nil {
 		return nil, err
