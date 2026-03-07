@@ -215,6 +215,45 @@ func (c *HTTPClient) PostWithParams(ctx context.Context, path string, body inter
 	return c.Request(ctx, http.MethodPost, path, &RequestOptions{JSON: body, Params: params})
 }
 
+// GetBytes performs a GET request and returns raw bytes (for file downloads).
+func (c *HTTPClient) GetBytes(ctx context.Context, path string, params map[string]string) ([]byte, error) {
+	reqURL := c.buildURL(path, params)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, reqURL, nil)
+	if err != nil {
+		return nil, fmt.Errorf("failed to create request: %w", err)
+	}
+	c.setHeaders(req)
+	req.Header.Del("Accept")
+	req.Header.Del("Content-Type")
+
+	resp, err := c.httpClient.Do(req)
+	if err != nil {
+		if ctx.Err() != nil {
+			return nil, &TimeoutError{BessAIError: BessAIError{Message: "request timed out"}}
+		}
+		return nil, &ConnectionError{BessAIError: BessAIError{Message: err.Error()}}
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, &BessAIError{Message: fmt.Sprintf("failed to read response: %s", err)}
+	}
+
+	if resp.StatusCode >= 400 {
+		var bodyMap map[string]interface{}
+		_ = json.Unmarshal(body, &bodyMap)
+		if bodyMap == nil {
+			bodyMap = make(map[string]interface{})
+		}
+		if err := raiseForStatus(resp.StatusCode, bodyMap); err != nil {
+			return nil, err
+		}
+	}
+
+	return body, nil
+}
+
 // intToStr converts int to string, returns "" for zero.
 func intToStr(n int) string {
 	if n == 0 {

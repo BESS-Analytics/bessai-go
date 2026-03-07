@@ -120,3 +120,8 @@ func (r *CallResource) Delete(ctx context.Context, callID string) error {
 	_, err := r.client.Delete(ctx, fmt.Sprintf("/v1/calls/%s", callID))
 	return err
 }
+
+// GetRecording downloads the call recording audio file as raw bytes.
+func (r *CallResource) GetRecording(ctx context.Context, callID string) ([]byte, error) {
+	return r.client.GetBytes(ctx, fmt.Sprintf("/v1/calls/%s/recording", callID), nil)
+}

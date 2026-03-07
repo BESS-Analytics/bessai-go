@@ -106,16 +106,8 @@ func (r *WorkflowResource) List(ctx context.Context, params WorkflowListParams) 
 }
 
 // Update patches a workflow.
-func (r *WorkflowResource) Update(ctx context.Context, workflowID string, params WorkflowUpdateParams) (*WorkflowDetailResponse, error) {
-	raw, err := r.client.Patch(ctx, fmt.Sprintf("/v1/workflows/%s", workflowID), params)
-	if err != nil {
-		return nil, err
-	}
-	var out WorkflowDetailResponse
-	if err := json.Unmarshal(raw, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
+func (r *WorkflowResource) Update(ctx context.Context, workflowID string, params WorkflowUpdateParams) (json.RawMessage, error) {
+	return r.client.Patch(ctx, fmt.Sprintf("/v1/workflows/%s", workflowID), params)
 }
 
 // Delete removes a workflow. Set hard=true for permanent deletion.
