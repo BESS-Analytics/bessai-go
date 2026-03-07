@@ -6,7 +6,7 @@ import (
 )
 
 const (
-	DefaultBaseURL    = "https://api.bessai.com"
+	DefaultBaseURL    = "https://api.bess-ai.com"
 	DefaultTimeout    = 30 // seconds
 	DefaultMaxRetries = 3
 
