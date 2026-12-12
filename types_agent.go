@@ -47,6 +47,7 @@ type AgentVersion struct {
 	EnableSummaryGeneration *bool                `json:"enable_summary_generation,omitempty"`
 	KnowledgeBaseIDs      []string               `json:"knowledge_base_ids,omitempty"`
 	MCPConfig             map[string]interface{} `json:"mcp_config,omitempty"`
+	AnalyticsMCPConfig    map[string]interface{} `json:"analytics_mcp_config,omitempty"`
 	NativeToolsConfig     map[string]interface{} `json:"native_tools_config,omitempty"`
 	CreatedAt             string                 `json:"created_at,omitempty"`
 }
@@ -128,6 +129,7 @@ type AgentCreateParams struct {
 	KnowledgeBaseIDs        []string               `json:"knowledge_base_ids,omitempty"`
 	WebhookURL              string                 `json:"webhook_url,omitempty"`
 	MCPConfig               map[string]interface{} `json:"mcp_config,omitempty"`
+	AnalyticsMCPConfig      map[string]interface{} `json:"analytics_mcp_config,omitempty"`
 	NativeToolsConfig       map[string]interface{} `json:"native_tools_config,omitempty"`
 	PostCallAnalysisConfig  map[string]interface{} `json:"post_call_analysis_config,omitempty"`
 }
@@ -184,6 +186,7 @@ type AgentUpdateParams struct {
 	KnowledgeBaseIDs        []string               `json:"knowledge_base_ids,omitempty"`
 	WebhookURL              string                 `json:"webhook_url,omitempty"`
 	MCPConfig               map[string]interface{} `json:"mcp_config,omitempty"`
+	AnalyticsMCPConfig      map[string]interface{} `json:"analytics_mcp_config,omitempty"`
 	NativeToolsConfig       map[string]interface{} `json:"native_tools_config,omitempty"`
 	PostCallAnalysisConfig  map[string]interface{} `json:"post_call_analysis_config,omitempty"`
 }
